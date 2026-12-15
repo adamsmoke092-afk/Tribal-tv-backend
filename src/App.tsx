@@ -33,6 +33,7 @@ import AuditPage from './pages/AuditPage'
 import CategoriesPage from './pages/CategoriesPage'
 import ChannelsPage from './pages/ChannelsPage'
 import StreamsPage from './pages/StreamsPage'
+import VodOperationsPage from './pages/VodOperationsPage'
 
 type AuthState = 'checking' | 'signed-out' | 'not-admin' | 'admin'
 
@@ -372,6 +373,7 @@ export default function App() {
         <div className="content-area">
           {dataError ? <InlineError message={dataError} /> : null}
           {section === 'overview' ? <Overview stats={stats} activity={activity} onNavigate={navigate} /> : null}
+          {section === 'vod' ? <VodOperationsPage /> : null}
           {section === 'categories' ? (
             <CategoriesPage rows={categories} channels={channels} loading={dataLoading} notify={notify} onChanged={refreshQuietly} onViewChannels={viewChannelsOfCategory} />
           ) : null}
