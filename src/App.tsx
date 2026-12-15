@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Activity,
   ArrowUpRight,
-  CheckCircle2,
   CircleAlert,
   FolderOpen,
   Gauge,
@@ -76,7 +75,7 @@ function Overview({
         eyebrow="WORKSPACE / OVERVIEW"
         title="Good day, Administrator."
         subtitle="A live snapshot of the Tribal TV catalogue and its recent changes."
-        action={<span className="live-pill"><span /> LIVE DATABASE</span>}
+        action={<span className="live-pill">DATABASE OVERVIEW</span>}
       />
 
       <section className="stats-grid" aria-label="Catalogue totals">
@@ -164,11 +163,12 @@ function SettingsPage({ stats, connected }: { stats: CatalogueStats; connected: 
         </section>
         <section className="panel settings-panel">
           <div className="panel-heading"><div><p className="panel-kicker">SECURITY</p><h2>Access controls</h2></div><span className="settings-symbol shield-symbol"><ShieldCheck /></span></div>
+          <p className="security-note">These are configuration notes, not live health checks. RLS policy state and deployed client assets are not inspected by this dashboard.</p>
           <div className="security-list">
-            <div><CheckCircle2 size={17} /><span><strong>Supabase Auth</strong><small>Email and password sign-in only</small></span><b>Enabled</b></div>
-            <div><CheckCircle2 size={17} /><span><strong>Admin allow-list</strong><small>Checked by is_current_user_admin() at sign-in</small></span><b>Verified</b></div>
-            <div><CheckCircle2 size={17} /><span><strong>Row-level security</strong><small>Enforced by the database on every read and write</small></span><b>Server-side</b></div>
-            <div><CheckCircle2 size={17} /><span><strong>Privileged keys</strong><small>No service-role or secret key in the browser</small></span><b>Not used</b></div>
+            <div><span className="security-row-mark" aria-hidden="true" /><span><strong>Supabase Auth</strong><small>Email and password sign-in are handled by Supabase Auth.</small></span><b>Configured</b></div>
+            <div><span className="security-row-mark" aria-hidden="true" /><span><strong>Admin allow-list</strong><small>Application access is checked through is_current_user_admin() after sign-in.</small></span><b>App check</b></div>
+            <div><span className="security-row-mark" aria-hidden="true" /><span><strong>Row-level security</strong><small>RLS policy state is not queried by this dashboard.</small></span><b>Not probed</b></div>
+            <div><span className="security-row-mark" aria-hidden="true" /><span><strong>Privileged keys</strong><small>Deployed browser assets are not scanned for privileged keys.</small></span><b>Not scanned</b></div>
           </div>
         </section>
       </div>
@@ -198,6 +198,17 @@ export default function App() {
   const [requestedChannelId, setRequestedChannelId] = useState<string | null>(null)
   const authCheckSequence = useRef(0)
   const suppressNextSignOut = useRef(false)
+
+  useEffect(() => {
+    if (!sidebarOpen) return
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSidebarOpen(false)
+    }
+
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [sidebarOpen])
   const toastCounter = useRef(0)
 
   const dismissToast = useCallback((id: number) => {
@@ -292,11 +303,13 @@ export default function App() {
   const handleRequestHandled = useCallback(() => setRequestedChannelId(null), [])
 
   function navigate(next: Section) {
+    setSidebarOpen(false)
     setChannelCategoryFilter('')
     setSection(next)
   }
 
   function viewChannelsOfCategory(categoryId: string) {
+    setSidebarOpen(false)
     setChannelCategoryFilter(categoryId)
     setSection('channels')
   }
