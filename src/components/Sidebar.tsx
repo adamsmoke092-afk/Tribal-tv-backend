@@ -57,8 +57,7 @@ export default function Sidebar({
 
         <div className="workspace-chip">
           <div className="workspace-chip-icon"><Database size={15} /></div>
-          <div><strong>Production</strong><span>EU · eu-west-3</span></div>
-          <span className="workspace-live-dot" />
+          <div><strong>Admin workspace</strong><span>Environment details are informational</span></div>
         </div>
 
         <nav className="side-navigation" aria-label="Main navigation">
@@ -88,8 +87,7 @@ export default function Sidebar({
         <div className="sidebar-bottom">
           <div className="sidebar-protection">
             <div className="protection-icon"><Database size={16} /></div>
-            <div><strong>Database protected</strong><span>RLS policies active</span></div>
-            <span className="protection-check">✓</span>
+            <div><strong>Security controls</strong><span>Policy status is not checked here</span></div>
           </div>
           <div className="sidebar-build">TRIBAL ADMIN <span>v0.1.0</span></div>
         </div>
