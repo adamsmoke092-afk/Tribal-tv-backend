@@ -184,12 +184,13 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 .settings-rows > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 43px; border-top: 1px solid #f0f2ef; font-size: 10px; }
 .settings-rows > div > span:first-child { color: #8c988f; }
 .settings-rows strong { color: #566259; font-size: 10px; font-weight: 600; text-align: right; }
-.settings-rows code { color: #667568; font: 9px ui-monospace, monospace; }
+.settings-rows code { max-width: 60%; min-width: 0; overflow-wrap: anywhere; color: #667568; font: 9px ui-monospace, monospace; text-align: right; }
+.settings-rows .status-badge { flex: 0 0 auto; white-space: nowrap; }
 .security-note { margin: 14px 0 0; color: #89958d; font-size: 10px; line-height: 1.55; }
 .security-list { margin-top: 12px; }
 .security-list > div { display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 52px; border-top: 1px solid #f0f2ef; }
-.security-row-mark { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #a7b1a8; }
 .security-list span { flex: 1; min-width: 0; }
+.security-list .security-row-mark { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #a7b1a8; }
 .security-list strong, .security-list small { display: block; }
 .security-list strong { color: #566259; font-size: 10px; }
 .security-list small { margin-top: 3px; color: #9aa59c; font-size: 9px; }
@@ -263,6 +264,12 @@ button:disabled { cursor: not-allowed; opacity: .65; }
   .main-area { width: 100%; max-width: 100%; margin-left: 0; }
   .mobile-menu-button { display: grid; margin-left: -8px; }
   .topbar-left { gap: 10px; min-width: 0; }
+  .topbar-right { flex: 0 0 auto; gap: 8px; }
+  .secure-indicator, .topbar-right .icon-button, .user-menu-copy { display: none; }
+  .breadcrumb { min-width: 0; overflow: hidden; }
+  .breadcrumb span:first-child, .breadcrumb-slash { display: none; }
+  .breadcrumb strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .content-area { padding: 28px 16px 20px; }
 }
 @media (max-width: 760px) {
   .topbar { width: 100%; height: 64px; padding: 0 16px; }
