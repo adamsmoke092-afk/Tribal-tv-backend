@@ -3,6 +3,7 @@ import {
   Activity,
   ArrowUpRight,
   CircleAlert,
+  CheckCircle2,
   FolderOpen,
   Gauge,
   Radio,
