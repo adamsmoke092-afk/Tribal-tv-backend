@@ -3,6 +3,7 @@ import type { Section } from './Sidebar'
 
 const titles: Record<Section, { title: string; crumb: string }> = {
   overview: { title: 'Overview', crumb: 'Workspace' },
+  vod: { title: 'VOD management', crumb: 'Operations' },
   categories: { title: 'Categories', crumb: 'Catalogue' },
   channels: { title: 'Channels', crumb: 'Catalogue' },
   streams: { title: 'Stream sources', crumb: 'Catalogue' },
