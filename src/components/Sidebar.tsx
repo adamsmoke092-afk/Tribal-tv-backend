@@ -6,17 +6,19 @@ import {
   LayoutDashboard,
   Radio,
   Settings,
+  ShieldAlert,
   Tv,
   X,
 } from 'lucide-react'
 
-export type Section = 'overview' | 'categories' | 'channels' | 'streams' | 'activity' | 'settings'
+export type Section = 'overview' | 'vod' | 'categories' | 'channels' | 'streams' | 'activity' | 'settings'
 
 const groups = [
   {
     label: 'WORKSPACE',
     items: [
       { id: 'overview' as const, label: 'Overview', icon: LayoutDashboard },
+      { id: 'vod' as const, label: 'VOD management', icon: ShieldAlert },
       { id: 'categories' as const, label: 'Categories', icon: FolderOpen },
       { id: 'channels' as const, label: 'Channels', icon: Tv },
       { id: 'streams' as const, label: 'Stream sources', icon: Radio },
